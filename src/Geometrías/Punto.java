@@ -28,6 +28,10 @@ public class Punto extends Geometria {
     public void pintate(Graphics2D g2d) {
         g2d.setColor(Color.PINK);
 
+        if(z < 0){
+            return;
+        }
+
         double xPantalla;
         double yPantalla;
 
