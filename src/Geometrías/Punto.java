@@ -5,14 +5,14 @@ import Interfaz.Ventana;
 import java.awt.*;
 
 public class Punto extends Geometria {
-    private double x;
-    private double y;
-    private double z;
+    private double x, y, z;
+
+    private double xPantalla, yPantalla;
 
     public Punto(double x, double y, double z){
-        this.x=x;
-        this.y=y;
-        this.z=z;
+        this.x = x;
+        this.y = y;
+        this.z = z;
     }
 
     public double x(){
@@ -24,16 +24,19 @@ public class Punto extends Geometria {
     public double z(){
         return this.z;
     }
+
+    public int xPantalla(){
+        return (int) this.xPantalla;
+    }
+
+    int yPantalla(){
+        return (int) this.yPantalla;
+    }
+
     @Override
     public void pintate(Graphics2D g2d) {
+
         g2d.setColor(Color.PINK);
-
-        if(z < 0){
-            return;
-        }
-
-        double xPantalla;
-        double yPantalla;
 
         xPantalla = this.x/(this.z);
         yPantalla = this.y/(this.z);
@@ -42,7 +45,11 @@ public class Punto extends Geometria {
         yPantalla = (Ventana.alto/10.0 * yPantalla + (double) Ventana.alto /2);
         yPantalla = Ventana.alto - yPantalla;
 
-        g2d.fillOval((int) xPantalla, (int) yPantalla, 20, 20);
+        if(z < 0){
+            return;
+        }
+
+        g2d.fillOval((int) xPantalla - 10, (int) yPantalla - 10, 20, 20);
     }
 
     @Override

@@ -1,18 +1,18 @@
 package Geometrías.Cuerpos;
 
+import Geometrías.Arista;
 import Geometrías.Geometria;
 import Geometrías.Punto;
 
 public class Cubo extends Cuerpo {
 
 
-    Cubo(Punto[] puntos){
-        super(puntos);
-    }
+    Cubo(Punto[] puntos, Arista[] aristas){
+        super(puntos, aristas);
+     }
 
     public Cubo(Punto centroide, double apotema){
-
-        super(8);
+        super(8,12);
 
         this.puntos[0b000] = new Punto(centroide.x() - apotema,
                 centroide.y() - apotema,
@@ -46,6 +46,19 @@ public class Cubo extends Cuerpo {
                 centroide.y() + apotema,
                 centroide.z() + apotema);
 
+        this.aristas[0] = new Arista(puntos[0], puntos[1]);
+        this.aristas[1] = new Arista(puntos[0], puntos[1]);
+        this.aristas[2] = new Arista(puntos[0], puntos[1]);
+        this.aristas[3] = new Arista(puntos[0], puntos[1]);
+        this.aristas[4] = new Arista(puntos[0], puntos[1]);
+        this.aristas[5] = new Arista(puntos[0], puntos[1]);
+        this.aristas[6] = new Arista(puntos[0], puntos[1]);
+        this.aristas[7] = new Arista(puntos[0], puntos[1]);
+        this.aristas[8] = new Arista(puntos[0], puntos[1]);
+        this.aristas[9] = new Arista(puntos[0], puntos[1]);
+        this.aristas[10] = new Arista(puntos[0], puntos[1]);
+        this.aristas[11] = new Arista(puntos[0], puntos[1]);
+        this.aristas[12] = new Arista(puntos[0], puntos[1]);
     }
 
    /* @Override

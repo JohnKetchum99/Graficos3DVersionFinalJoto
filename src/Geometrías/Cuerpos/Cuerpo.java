@@ -1,5 +1,6 @@
 package Geometrías.Cuerpos;
 
+import Geometrías.Arista;
 import Geometrías.Geometria;
 import Geometrías.Punto;
 import Geometrías.Vector;
@@ -10,12 +11,17 @@ public abstract class Cuerpo extends Geometria {
 
     protected final Punto[] puntos;
 
-    Cuerpo(int numPuntos){
-        this.puntos = new Punto[numPuntos];
+    protected final Arista[] aristas;
+
+    Cuerpo(Punto[] puntos, Arista[] aristas){
+        this.puntos = puntos;
+        this.aristas = aristas;
     }
 
-    Cuerpo(Punto[] puntos){
-        this.puntos = puntos;
+    Cuerpo(int numPuntos, int numAristas){
+
+        this.puntos = new Punto[numPuntos];
+        this.aristas = new Arista[numAristas];
     }
 
     @Override
@@ -24,6 +30,8 @@ public abstract class Cuerpo extends Geometria {
         for(int i = 0; i < this.puntos.length; i++){
             this.puntos[i].pintate(g2d);
         }
+
+
 
     }
 
