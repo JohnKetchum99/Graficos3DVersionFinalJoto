@@ -67,7 +67,9 @@ public class Punto extends Geometria {
 
     @Override
     public void gira(double[] angulos, Punto centroGiro) {
-
+        giraX(angulos[0], centroGiro);
+        giraY(angulos[1], centroGiro);
+        giraZ(angulos[2], centroGiro);
     }
 
     public void giraX(double angX, Punto centroGiro){
@@ -88,25 +90,33 @@ public class Punto extends Geometria {
 
     public void giraY(double angY, Punto centroGiro){
 
-        //Rotación en Y
-        double x = this.x * Math.cos(angY) - this.z * Math.sin(angY);
-        double y = this.y;
-        double z = this.x * Math.sin(angY) + this.z * Math.cos(angY);
+        double x = this.x - centroGiro.x;
+        double y = this.y - centroGiro.y;
+        double z = this.z - centroGiro.z;
 
-        this.x = x;
-        this.y = y;
-        this.z = z;
+        //Rotación en Y
+        double xr = x * Math.cos(angY) - z * Math.sin(angY);
+        double yr = y;
+        double zr = x * Math.sin(angY) + z * Math.cos(angY);
+
+        this.x = xr + centroGiro.x;
+        this.y = yr + centroGiro.y;
+        this.z = zr + centroGiro.z;
     }
 
     public void giraZ(double angZ, Punto centroGiro){
 
-        //Rotación en Z
-        double x = this.y * Math.sin(angZ) + this.x * Math.cos(angZ);
-        double y = this.y * Math.cos(angZ) - this.x * Math.sin(angZ);
-        double z = this.z;
+        double x = this.x - centroGiro.x;
+        double y = this.y - centroGiro.y;
+        double z = this.z - centroGiro.z;
 
-        this.x = x;
-        this.y = y;
-        this.z = z;
+        //Rotación en Z
+        double xr = y * Math.sin(angZ) + x * Math.cos(angZ);
+        double yr = y * Math.cos(angZ) - x * Math.sin(angZ);
+        double zr = z;
+
+        this.x = xr + centroGiro.x;
+        this.y = yr + centroGiro.y;
+        this.z = zr + centroGiro.z;
     }
 }

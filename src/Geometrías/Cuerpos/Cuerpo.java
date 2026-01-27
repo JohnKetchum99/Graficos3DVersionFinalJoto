@@ -48,7 +48,9 @@ public abstract class Cuerpo extends Geometria {
 
     @Override
     public void gira(double[] angulos, Punto centroGiro) {
-
+        for(int i = 0; i < this.puntos.length; i++){
+            this.puntos[i].gira(angulos, centroGiro);
+        }
     }
 
 }
