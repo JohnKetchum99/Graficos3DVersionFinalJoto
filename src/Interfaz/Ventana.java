@@ -18,9 +18,10 @@ public class Ventana extends JFrame {
 
         this.pack();
         this.setResizable(false);
+
         this.setLocationRelativeTo(null);
         this.setVisible(true);
-        JPanel panel = new JPanel();
+
 
         this.addKeyListener(new KeyAdapter() {
             @Override
@@ -32,8 +33,31 @@ public class Ventana extends JFrame {
                     lienzo.mueveAtras();
                 }
 
+                if(e.getKeyChar() == 'a'){
+                    lienzo.mueveIzquierda();
+                }
+                if(e.getKeyChar() == 'd'){
+                    lienzo.mueveDerecha();
+                }
+
+                if(e.getKeyChar() == ' '){
+                    lienzo.mueveAbajo();
+                }
+                if(e.getKeyChar() == 'z'){
+                    lienzo.mueveArriba();
+                }
+
+                if(e.getKeyChar() == 'q'){
+                    lienzo.rotaIzquierda();
+                }
+                if(e.getKeyChar() == 'e'){
+                    lienzo.rotaDerecha();
+                }
+
                 lienzo.paintComponent(getGraphics());
             }
+
+
         });
 
     }

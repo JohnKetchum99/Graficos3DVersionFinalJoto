@@ -31,7 +31,9 @@ public abstract class Cuerpo extends Geometria {
             this.puntos[i].pintate(g2d);
         }
 
-
+        for(int i = 0; i < this.aristas.length; i++){
+            this.aristas[i].pintate(g2d);
+        }
 
     }
 

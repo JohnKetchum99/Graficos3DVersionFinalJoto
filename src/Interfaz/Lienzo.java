@@ -11,18 +11,15 @@ import java.awt.event.KeyEvent;
 
 public class Lienzo extends JPanel{
 
-    Lienzo(){
+    private final Escena escena;
 
+    Lienzo(){
+        this.escena = new Escena();
 
         this.setPreferredSize(new Dimension(Ventana.ancho, Ventana.alto));
 
-
+        this.requestFocus();
     }
-
-    Cubo cubo = new Cubo(new Punto(0,0,0), 1.0);
-    Punto punto = new Punto(0,0,0);
-    //Punto punto2 = new Punto(1,1,3);
-    //Punto punto3 = new Punto(10,5,5);
 
     @Override
     protected void paintComponent(Graphics g){
@@ -31,25 +28,39 @@ public class Lienzo extends JPanel{
         g2d.setColor(Color.BLACK);
         g2d.fillRect(0,0,Ventana.ancho,Ventana.alto);
 
-        punto.pintate(g2d);
-        //punto2.pintate(g2d);
-        //punto3.pintate(g2d);
-        cubo.pintate(g2d);
+        escena.pintate(g2d);
 
     }
 
     public void mueveAdelante() {
-        punto.muevete(new Vector(0,0,0.2));
-        //punto2.muevete(new Vector(0,0,0.2));
-        //punto3.muevete(new Vector(0,0,0.2));
-        cubo.muevete(new Vector(0,0,0.2));
+        escena.muevete(new Vector(0,0,0.2));
     }
 
     public void mueveAtras() {
-        punto.muevete(new Vector(0,0,-0.2));
-        //punto2.muevete(new Vector(0,0,-0.2));
-        //punto3.muevete(new Vector(0, 0, -0.2));
-        cubo.muevete(new Vector(0,0,-0.2));
+       escena.muevete(new Vector(0,0,-0.2));
     }
 
+    public void mueveDerecha() {
+        escena.muevete(new Vector(-0.2,0,0));
+    }
+
+    public void mueveIzquierda() {
+        escena.muevete(new Vector(0.2,0,0));
+    }
+
+    public void mueveArriba() {
+        escena.muevete(new Vector(0,-0.2,0));
+    }
+
+    public void mueveAbajo() {
+        escena.muevete(new Vector(0,0.2,0));
+    }
+
+    public void rotaIzquierda() {
+        escena.rota(new Vector(0,0.2,0));
+    }
+
+    public void rotaDerecha() {
+        escena.rota(new Vector(0,-0.2,0));
+    }
 }

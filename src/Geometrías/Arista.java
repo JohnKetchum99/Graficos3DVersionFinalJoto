@@ -20,6 +20,11 @@ public class Arista extends Geometria {
         int x2 = punto2.xPantalla();
         int y2 = punto2.yPantalla();
 
+        if(punto1.z() < 0 && punto2.z() < 0){
+            return;
+        }
+
+        g2d.setColor(Color.WHITE);
         g2d.drawLine(x1,y1,x2,y2);
     }
 

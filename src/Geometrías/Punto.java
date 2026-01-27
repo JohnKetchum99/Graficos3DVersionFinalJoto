@@ -38,6 +38,12 @@ public class Punto extends Geometria {
 
         g2d.setColor(Color.PINK);
 
+        double zPantalla = z;
+
+        if(z < 0){
+            zPantalla = -z;
+        }
+
         xPantalla = this.x/(this.z);
         yPantalla = this.y/(this.z);
 
@@ -62,5 +68,45 @@ public class Punto extends Geometria {
     @Override
     public void gira(double[] angulos, Punto centroGiro) {
 
+    }
+
+    public void giraX(double angX, Punto centroGiro){
+
+        double x = this.x - centroGiro.x;
+        double y = this.y - centroGiro.y;
+        double z = this.z - centroGiro.z;
+
+        //Rotación en X
+        double xr = x;
+        double yr = y * Math.cos(angX) + z*Math.sin(angX);
+        double zr = - y * Math.sin(angX) + z * Math.cos(angX);
+
+        this.x = xr + centroGiro.x;
+        this.y = yr + centroGiro.y;
+        this.z = zr + centroGiro.z;
+    }
+
+    public void giraY(double angY, Punto centroGiro){
+
+        //Rotación en Y
+        double x = this.x * Math.cos(angY) - this.z * Math.sin(angY);
+        double y = this.y;
+        double z = this.x * Math.sin(angY) + this.z * Math.cos(angY);
+
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
+
+    public void giraZ(double angZ, Punto centroGiro){
+
+        //Rotación en Z
+        double x = this.y * Math.sin(angZ) + this.x * Math.cos(angZ);
+        double y = this.y * Math.cos(angZ) - this.x * Math.sin(angZ);
+        double z = this.z;
+
+        this.x = x;
+        this.y = y;
+        this.z = z;
     }
 }

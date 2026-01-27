@@ -47,18 +47,20 @@ public class Cubo extends Cuerpo {
                 centroide.z() + apotema);
 
         this.aristas[0] = new Arista(puntos[0], puntos[1]);
-        this.aristas[1] = new Arista(puntos[0], puntos[1]);
-        this.aristas[2] = new Arista(puntos[0], puntos[1]);
-        this.aristas[3] = new Arista(puntos[0], puntos[1]);
-        this.aristas[4] = new Arista(puntos[0], puntos[1]);
-        this.aristas[5] = new Arista(puntos[0], puntos[1]);
-        this.aristas[6] = new Arista(puntos[0], puntos[1]);
-        this.aristas[7] = new Arista(puntos[0], puntos[1]);
-        this.aristas[8] = new Arista(puntos[0], puntos[1]);
-        this.aristas[9] = new Arista(puntos[0], puntos[1]);
-        this.aristas[10] = new Arista(puntos[0], puntos[1]);
-        this.aristas[11] = new Arista(puntos[0], puntos[1]);
-        this.aristas[12] = new Arista(puntos[0], puntos[1]);
+        this.aristas[1] = new Arista(puntos[0], puntos[2]);
+        this.aristas[2] = new Arista(puntos[0], puntos[4]);
+
+        this.aristas[3] = new Arista(puntos[1], puntos[5]);
+        this.aristas[4] = new Arista(puntos[4], puntos[5]);
+        this.aristas[5] = new Arista(puntos[7], puntos[5]);
+
+        this.aristas[6] = new Arista(puntos[6], puntos[4]);
+        this.aristas[7] = new Arista(puntos[6], puntos[2]);
+        this.aristas[8] = new Arista(puntos[6], puntos[7]);
+
+        this.aristas[9] = new Arista(puntos[3], puntos[1]);
+        this.aristas[10] = new Arista(puntos[3], puntos[2]);
+        this.aristas[11] = new Arista(puntos[3], puntos[7]);
     }
 
    /* @Override
