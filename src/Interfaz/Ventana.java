@@ -53,6 +53,9 @@ public class Ventana extends JFrame {
                 if(e.getKeyChar() == 'e'){
                     lienzo.rotaDerecha();
                 }
+                if(e.getKeyCode() == KeyEvent.VK_ESCAPE){
+                    lienzo.reinicia();
+                }
 
                 lienzo.paintComponent(getGraphics());
             }

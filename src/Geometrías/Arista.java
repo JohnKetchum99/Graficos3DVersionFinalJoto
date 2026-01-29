@@ -38,4 +38,9 @@ public class Arista extends Geometria {
     public void gira(double[] angulos, Punto centroGiro) {
 
     }
+
+    @Override
+    public void proyectate(Camara camara) {
+
+    }
 }

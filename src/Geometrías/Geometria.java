@@ -22,6 +22,8 @@ public abstract class Geometria {
         gira(angulos, centroGiro);
     }
 
+    public abstract void proyectate(Camara camara);
+
     public static void main(String[] args) {
 
     }

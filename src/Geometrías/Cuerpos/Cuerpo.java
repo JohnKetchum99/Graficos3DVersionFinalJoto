@@ -1,9 +1,6 @@
 package Geometrías.Cuerpos;
 
-import Geometrías.Arista;
-import Geometrías.Geometria;
-import Geometrías.Punto;
-import Geometrías.Vector;
+import Geometrías.*;
 
 import java.awt.*;
 
@@ -52,5 +49,13 @@ public abstract class Cuerpo extends Geometria {
             this.puntos[i].gira(angulos, centroGiro);
         }
     }
+
+    @Override
+    public void proyectate(Camara camara) {
+        for(int i = 0; i < this.puntos.length; i++){
+            this.puntos[i].proyectate(camara);
+        }
+    }
+
 
 }
